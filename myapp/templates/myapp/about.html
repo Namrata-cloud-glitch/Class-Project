@@ -1,0 +1,28 @@
+login page
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Form</title>
+</head>
+<body>
+    <h2>This is my form</h2>
+    <form action="" method="post">
+        {% csrf_token %}
+        <label for="name">Username</label>
+        <input type="text" name="username" placeholder="Enter your name" required/><br/><br/>
+
+    
+     <label for="password">password</label>
+    <input type="password" name="password" id="text" placeholder="Enter your password"><br/><br/>
+
+
+    {% if error %}
+    <p style="color:red;">{{error}}</p>
+    {% endif %}
+
+    <button type="login">Login</button>
+    </form>
+</body>
+</html>
