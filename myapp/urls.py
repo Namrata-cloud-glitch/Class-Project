@@ -1,12 +1,15 @@
-from django.contrib import admin
-from django.urls import include, path
+from django.urls import path
 from . import views
 
 urlpatterns = [
-    path('',views.home, name='home'),
-    path('about/',views.about, name='about'),
-    path('register/',views.register, name='register'),
-    path('login/',views.login, name='login'),
-    path('dashboard/',views.dashboard, name='dashboard'),
-    path('logout/', views.logout, name='logout'),
+    path('', views.home, name='home'),
+
+    # Student URLs
+    path('students/', views.student_list, name='student_list'),
+    path('add-student/', views.add_student, name='add_student'),
+    path('delete-student/<int:id>/', views.delete_student, name='delete_student'),
+
+    # Result URLs
+    path('results/', views.result_list, name='result_list'),
+    path('add-result/', views.add_result, name='add_result'),
 ]

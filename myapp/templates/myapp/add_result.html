@@ -1,0 +1,20 @@
+<h2>Add Result</h2>
+<form method="post">
+    {% csrf_token %}
+    Student:
+    <select name="student">
+        {% for student in students %}
+            <option value="{{ student.id }}">{{ student.name }}</option>
+        {% endfor %}
+    </select><br>
+
+    Subject:
+    <select name="subject">
+        {% for subject in subjects %}
+            <option value="{{ subject.id }}">{{ subject.name }}</option>
+        {% endfor %}
+    </select><br>
+
+    Marks: <input type="number" name="marks"><br>
+    <button type="submit">Add Result</button>
+</form>

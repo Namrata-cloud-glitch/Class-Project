@@ -1,12 +1,23 @@
 from django.db import models
 
-# Create your models here.
-class User(models.Model):
-    username = models.CharField(max_length=20)
-    email=models.EmailField(unique=True)
-    password = models.CharField(max_length=30)
-    created_at = models.DateField(auto_now_add=True)
+class Student(models.Model):
+    name = models.CharField(max_length=100)
+    email = models.EmailField()
+    phone = models.CharField(max_length=15)
 
     def __str__(self):
-       return self.username
+        return self.name
 
+class Subject(models.Model):
+    name = models.CharField(max_length=50)
+
+    def __str__(self):
+        return self.name
+
+class Result(models.Model):
+    student = models.ForeignKey(Student, on_delete=models.CASCADE)
+    subject = models.ForeignKey(Subject, on_delete=models.CASCADE)
+    marks = models.IntegerField()
+
+    def __str__(self):
+        return f"{self.student.name} - {self.subject.name}"

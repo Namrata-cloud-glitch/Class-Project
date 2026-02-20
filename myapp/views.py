@@ -1,57 +1,43 @@
-from django.http import HttpResponse
-from django.shortcuts import render,redirect
-from.models import User
+from django.shortcuts import render, redirect
+from .models import Student, Subject, Result
+from django.shortcuts import render
 
-# Create your views here.
 def home(request):
-    # return HttpResponse("Home Page")
-    return render(request,'myapp/home.html')
+    return render(request, 'home.html')  # templates/home.html
 
-def about(request):
-    return HttpResponse("About Page")
+def student_list(request):
+    return render(request, 'student_list.html')  # templates/student_list.html
 
-def register(request):
-    if request.method=="POST":
-         username = request.POST.get("username")
-         email = request.POST.get("email")
-         password = request.POST.get("password")
-         Confirmpassword = request.POST.get("confirmpassword")
+def add_student(request):
+    if request.method == 'POST':
+        name = request.POST['name']
+        email = request.POST['email']
+        phone = request.POST['phone']
+        Student.objects.create(name=name, email=email, phone=phone)
+        return redirect('student_list')
+    return render(request, 'add_student.html')
 
-             
-         if password != Confirmpassword:
-             return render(request,'myapp/register.html',{'error':'Confirm password do not match !!'})
-         
-         if User.objects.filter(username=username).exists():
-             return render(request, 'myapp/register.html',{'error':'Username already exists'})
-         
-         User.objects.create(
-             username = username,
-             email = email,
-             password = password
-         )
-         return redirect('login')
+def delete_student(request, id):
+    student = Student.objects.get(id=id)
+    student.delete()
+    return redirect('student_list')
 
+# Result CRUD
+def result_list(request):
+    results = Result.objects.all()
+    return render(request, 'result_list.html', {'results': results})
 
-
-    return render(request,'myapp/register.html')
-
-def login(request):
-    if request.method=="POST":
-        username = request.POST.get("username")
-        password = request.POST.get("password")
-        user = User.objects.filter(username=username, password=password).first()
-        if user:
-            request.session['user_id'] = user.user.id
-            request.session['username']= user.username
-            return redirect('dashboard')
-        else:
-            return render(request, 'myapp/login.html', ({'error':'Invalid Credentials!!'}))
-    return render(request,'myapp/login.html')
-def dashboard(request):
-    if not request.session.get('user_id'):
-        return redirect('login')
-    return render(request,'myapp/dashboard.html')
-
-def logout(request):
-    request.session.flush()
-    return redirect('login')
+def add_result(request):
+    students = Student.objects.all()
+    subjects = Subject.objects.all()
+    if request.method == 'POST':
+        student_id = request.POST['student']
+        subject_id = request.POST['subject']
+        marks = request.POST['marks']
+        Result.objects.create(
+            student=Student.objects.get(id=student_id),
+            subject=Subject.objects.get(id=subject_id),
+            marks=marks
+        )
+        return redirect('result_list')
+    return render(request, 'add_result.html', {'students': students, 'subjects': subjects})
